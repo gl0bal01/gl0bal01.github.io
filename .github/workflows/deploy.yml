@@ -25,29 +25,29 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1  # Shallow clone for faster checkout
 
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
 
       - name: Checkout Intel Codex Vault
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: gl0bal01/intel-codex
           path: .temp-vault
           fetch-depth: 1
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
           cache-dependency-path: package-lock.json
 
       - name: Cache Docusaurus
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .docusaurus
           key: docusaurus-cache-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
@@ -66,11 +66,12 @@ jobs:
           timeout 600 npm run build
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: build
           retention-days: 1
+          include-hidden-files: true  # v4+ drops dotfiles by default; keeps .well-known/security.txt
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
