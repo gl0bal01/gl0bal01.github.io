@@ -13,7 +13,9 @@
     "serve:render": "docusaurus serve --port ${PORT:-3000} --host 0.0.0.0",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "ci": "bash scripts/ci-local.sh full",
+    "ci:fast": "bash scripts/ci-local.sh fast"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

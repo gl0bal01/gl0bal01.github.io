@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Block a push to main unless the local CI mirror passes for the exact commit being pushed.
+# Enable once per clone: git config core.hooksPath .githooks
+# Bypass in an emergency: git push --no-verify
+status=0
+while read -r _ local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = refs/heads/main ] || continue   # CI only runs on main
+  [[ $local_sha =~ ^0+$ ]] && continue               # branch deletion
+  [[ $remote_sha =~ ^0+$ ]] && remote_sha=
+  "$(git rev-parse --show-toplevel)/scripts/ci-local.sh" fast "$local_sha" "$remote_sha" </dev/null || status=1
+done
+exit $status

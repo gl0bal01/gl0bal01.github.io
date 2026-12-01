@@ -63,7 +63,11 @@ npm run typecheck    # Run TypeScript checks
 npm run clear        # Clear Docusaurus cache
 npm run serve        # Preview production build
 npm run deploy       # Deploy to GitHub Pages
+npm run ci           # Run every GitHub Actions job locally (clean worktree, fresh npm ci)
+npm run ci:fast      # Only the jobs a push to main triggers
 ```
+
+`ci:fast` runs as a `pre-push` hook once enabled per clone: `git config core.hooksPath .githooks`.
 
 ---
 
